@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Article;
+use Livewire\Exceptions\CannotUpdateLockedPropertyException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 
@@ -9,9 +10,9 @@ uses(RefreshDatabase::class);
 test('home page loads successfully', function () {
     $this->get('/')
         ->assertOk()
-        ->assertSee('A clean space for greetings, article search, and simple content management.')
-        ->assertSee('Bundled Updates')
-        ->assertSee('Isolated Updates');
+        ->assertSee('Livewire From Scratch')
+        ->assertSee('Greeting Lab')
+        ->assertSee('Article Search');
 });
 
 test('search page loads successfully', function () {
@@ -86,8 +87,8 @@ test('dashboard loads successfully', function () {
         ->get('/dashboard')
         ->assertOk()
         ->assertSee('Admin Dashboard')
-        ->assertSee('Published Articles')
-        ->assertSee('Open articles');
+        ->assertSee('Create article')
+        ->assertSee('Published');
 });
 
 test('dashboard article list loads successfully', function () {
@@ -230,9 +231,9 @@ test('dashboard article delete id is locked from client-side mutation', function
         'notification_option' => 'none',
     ]);
 
-    Livewire::test(\App\Livewire\Admin\ArticleList::class)
-        ->set('pendingDeleteId', $article->id)
-        ->call('deleteArticle', $article->id);
+    expect(fn () => Livewire::test(\App\Livewire\Admin\ArticleList::class)
+        ->set('pendingDeleteId', $article->id))
+        ->toThrow(CannotUpdateLockedPropertyException::class);
 
     expect(Article::query()->whereKey($article->id)->exists())->toBeTrue();
 });

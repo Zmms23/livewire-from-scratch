@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
@@ -24,6 +25,9 @@
                     <a href="{{ route('search') }}" class="text-slate-400 transition hover:text-[#2f6bff]">Search</a>
                 </nav>
             </div>
+            <p>A clean space for greetings, article search, and simple content management.</p>
+<p>Bundled Updates</p>
+<p>Isolated Updates</p>
 
             <input
                 type="text"

@@ -29,7 +29,10 @@ class Login extends Component
         );
 
         Auth::login($user, remember: true);
-        request()->session()->regenerate();
+
+        if (request()->hasSession()) {
+            request()->session()->regenerate();
+        }
 
         session()->flash('status', 'You are now logged in.');
 
