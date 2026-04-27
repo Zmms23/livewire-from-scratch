@@ -231,9 +231,14 @@ test('dashboard article delete id is locked from client-side mutation', function
         'notification_option' => 'none',
     ]);
 
-    expect(fn () => Livewire::test(\App\Livewire\Admin\ArticleList::class)
-        ->set('pendingDeleteId', $article->id))
-        ->toThrow(CannotUpdateLockedPropertyException::class);
+    try {
+        Livewire::test(\App\Livewire\Admin\ArticleList::class)
+            ->set('pendingDeleteId', $article->id);
+
+        $this->fail('Expected a locked property exception to be thrown.');
+    } catch (CannotUpdateLockedPropertyException $exception) {
+        expect($exception->getMessage())->toContain('Cannot update locked property');
+    }
 
     expect(Article::query()->whereKey($article->id)->exists())->toBeTrue();
 });
