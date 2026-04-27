@@ -2,14 +2,12 @@
 
 use Livewire\Component;
 
-class Greeter extends Component
+new class extends Component
 {
-    public function render(){
-        return view('livewire.greeter');
-    }
+    //
 };
 ?>
 
 <div>
-    {{-- It always seems impossible until it is done. - Nelson Mandela --}}
+    {{-- Nothing in life is to be feared, it is only to be understood. Now is the time to understand more, so that we may fear less. - Maria Skłodowska-Curie --}}
 </div>
